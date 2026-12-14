@@ -8,7 +8,7 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   app: {
-    baseURL: "/",
+    baseURL: "/Ruaeva-s-Blog/",
     head: {
       title: "Nuxt Blog", // default fallback title
       htmlAttrs: {

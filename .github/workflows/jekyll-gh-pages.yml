@@ -18,10 +18,9 @@ jobs:
           node-version: "24"
       # Pick your own package manager and build script
       - run: yarn install
-      # Drop the env var below if your GitHub Pages is configured for a custom domain
+      # baseURL is set in nuxt.config.ts (app.baseURL) so it applies to the
+      # prerender handler and request paths consistently.
       - run: npx nuxt build --preset github_pages
-        env:
-          NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
