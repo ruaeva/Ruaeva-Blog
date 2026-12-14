@@ -1,4 +1,6 @@
-# Nuxt Minimal Starter
+# Ruaeva-s-Blog
+
+A Nuxt powered blog.
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
