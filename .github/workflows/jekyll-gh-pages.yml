@@ -5,6 +5,16 @@ on:
   push:
     branches:
       - main
+
+# 同一分支的新运行会取消仍在进行的旧运行，避免重复部署与 artifact 累积
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 每次 run/attempt 生成唯一 artifact 名，避免重跑时同名 artifact 冲突
+  PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,6 +34,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: ./.output/public
   # Deployment job
   deploy:
@@ -43,3 +54,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}

@@ -1,5 +1,9 @@
 import tailwindcss from "@tailwindcss/vite";
 
+// 站点基础路径。Nuxt 不会自动为静态 head link 加 baseURL，
+// 因此 favicon 等引用需基于此常量拼接，切换部署路径时只需改这里。
+const baseURL = "/Ruaeva-Blog/";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ["@nuxt/icon", "@nuxt/image", "@nuxt/content"],
@@ -8,13 +12,19 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   app: {
-    baseURL: "/Ruaeva-Blog/",
+    baseURL,
     head: {
       title: "Ruaeva's Blog", // default fallback title
       htmlAttrs: {
         lang: "en",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: `${baseURL.replace(/\/+$/, "")}/favicon.ico`,
+        },
+      ],
     },
     layoutTransition: { name: "layout", mode: "out-in" },
     rootId: "__root",
