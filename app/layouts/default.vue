@@ -4,7 +4,7 @@
       class=""
       
     >
-      <AppNavbar />
+      <!-- <AppNavbar /> -->
     </nav>
 
     <slot />
