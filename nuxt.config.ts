@@ -14,14 +14,14 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "en",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: "/public/favicon.ico" }],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
     },
     layoutTransition: { name: "layout", mode: "out-in" },
     rootId: "__root",
     rootTag: "root",
     teleportTag: "teleport",
   },
-  content: {
+   content: {
     build: {
       markdown: {
         toc: {
@@ -32,25 +32,25 @@ export default defineNuxtConfig({
         rehypePlugins: {},
         contentHeading: true,
         highlight: {
-          theme: {
+           theme: {
             default: 'github-dark',
             dark: 'github-dark',
             light: 'github-light',
             sepia: 'monokai'
-          },
-          langs: []
+           },
+           langs: []
         },
 
 
       }
     }
   },
-
+  
   runtimeConfig: {
     deepseekApiKey: '',
-    apiPersona: '',
+    apiPersona:'',
     public: {
-      apiBase: '/api',
+       apiBase: '/api',
     },
   },
   nitro: {
