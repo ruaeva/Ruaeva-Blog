@@ -41,3 +41,7 @@ yarn preview
 ```
 
 `main` 的推送会触发仓库现有的 GitHub Pages 工作流。该工作流使用 `npx nuxt build --preset github_pages` 构建静态站点。
+
+## 设计系统与项目技能
+
+页面设计规范见 [Field Notes](design-system/ruaeva/MASTER.md)。本仓库在 `.agents/skills/ui-ux-pro-max/` 内固定了一份 [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 的项目级技能，不是网站依赖。工具的使用方法和上游版本记录见该目录。

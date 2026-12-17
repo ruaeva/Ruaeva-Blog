@@ -22,11 +22,11 @@ const filtered = computed(() => {
 </script>
 
 <template>
-  <section class="blog-page" aria-labelledby="archive-title">
+  <section class="blog-page blog-archive" aria-labelledby="archive-title">
     <header class="blog-page-header">
       <p class="blog-kicker">01 / ARCHIVE</p>
       <h1 id="archive-title">文章</h1>
-      <p class="blog-muted">技术笔记、实践记录和随笔。</p>
+      <p class="blog-muted">按时间整理的技术笔记、实践记录与随笔。</p>
     </header>
 
     <p v-if="error" class="blog-muted">暂时无法加载文章，请稍后再试。</p>
@@ -52,8 +52,8 @@ const filtered = computed(() => {
           </ul>
         </li>
       </ul>
-      <p v-else class="blog-muted">没有符合条件的文章。</p>
+      <p v-else class="blog-empty">没有符合条件的文章。</p>
     </template>
-    <p v-else class="blog-muted">还没有发布文章。</p>
+    <p v-else class="blog-empty">还没有发布文章。</p>
   </section>
 </template>

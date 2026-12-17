@@ -18,8 +18,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <section class="blog-page">
-    <NuxtLink to="/article" class="blog-text-link">← 返回文章</NuxtLink>
+  <section class="blog-page blog-reading">
+    <NuxtLink to="/article" class="blog-plain-link">← 返回文章</NuxtLink>
     <article v-if="article">
       <header class="blog-page-header">
         <p class="blog-meta">
