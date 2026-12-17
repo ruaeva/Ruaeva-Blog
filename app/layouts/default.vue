@@ -1,17 +1,10 @@
 <template>
-  <div class="">
-    <nav
-      class=""
-      
-    >
-      <!-- <AppNavbar /> -->
-    </nav>
-
-    <slot />
+  <div class="blog-shell">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div class="blog-frame">
+      <AppNavbar />
+      <main id="main-content" tabindex="-1"><slot /></main>
+      <AppFooter />
+    </div>
   </div>
 </template>
-
-<script setup lang="ts">
-const appConfig = useAppConfig();
-console.log('appConfig.nav:', appConfig.nav.sticky); 
-</script>

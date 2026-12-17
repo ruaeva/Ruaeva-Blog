@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     head: {
       title: "Ruaeva's Blog", // default fallback title
       htmlAttrs: {
-        lang: "en",
+        lang: "zh-CN",
       },
       link: [
         {

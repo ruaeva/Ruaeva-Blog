@@ -1,41 +1,38 @@
-<template>
-  <div class="mx-auto max-w-3xl px-4 py-8">
-    <NuxtLink to="/article" class="text-sm text-blue-500 hover:underline">
-      ← All articles
-    </NuxtLink>
-
-    <template v-if="article">
-      <h1 class="mt-6 text-3xl font-bold">{{ article.title }}</h1>
-      <div class="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-500">
-        <span v-if="article.date">{{ article.date }}</span>
-        <span v-if="article.category">{{ article.category }}</span>
-        <span
-          v-for="tag in article.tags || []"
-          :key="tag"
-          class="rounded bg-gray-100 px-2 py-0.5"
-        >
-          {{ tag }}
-        </span>
-      </div>
-      <ContentRenderer :value="article" class="mt-8" />
-    </template>
-
-    <div v-else class="mt-8">
-      <h1 class="text-2xl font-bold">Article not found</h1>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
+import { blogContentPath } from '~/utils/blogArticleUrl'
+
+definePageMeta({ key: route => route.path })
 const route = useRoute()
-
-const slug = computed(() => {
-  const value = route.params.slug
-  return Array.isArray(value) ? value.join('/') : value || ''
+const path = blogContentPath(route.params.slug ?? '')
+const { data, error } = await useAsyncData('blog:entry:' + path, async () => ({
+  entry: await queryCollection('articles').path(path).first(),
+}))
+if (error.value) throw createError({ statusCode: 500, statusMessage: 'Could not load article', fatal: true })
+if (!data.value?.entry) throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true })
+const article = computed(() => data.value?.entry)
+useSeoMeta({
+  title: () => (article.value?.title ?? '文章') + ' · Ruaeva',
+  description: () => article.value?.description ?? '',
+  ogType: 'article',
 })
-
-const { data: article } = await useAsyncData(
-  () => `article:${route.path}`,
-  () => queryCollection('articles').path(`/articles/${slug.value}`).first()
-)
 </script>
+
+<template>
+  <section class="blog-page">
+    <NuxtLink to="/article" class="blog-text-link">← 返回文章</NuxtLink>
+    <article v-if="article">
+      <header class="blog-page-header">
+        <p class="blog-meta">
+          <time v-if="article.date" :datetime="article.date">{{ article.date }}</time>
+          <span v-if="article.category">{{ article.category }}</span>
+        </p>
+        <h1>{{ article.title }}</h1>
+        <p v-if="article.description" class="blog-muted">{{ article.description }}</p>
+        <ul v-if="article.tags?.length" class="blog-tags" aria-label="文章标签">
+          <li v-for="tag in article.tags" :key="tag">{{ tag }}</li>
+        </ul>
+      </header>
+      <ContentRenderer :value="article" class="blog-prose" />
+    </article>
+  </section>
+</template>
