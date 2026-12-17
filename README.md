@@ -1,47 +1,77 @@
-# Ruaeva's Blog
+# Ruaeva-s-Blog
 
-由 Nuxt 4 和 Nuxt Content 驱动的个人博客。
+A Nuxt powered blog.
 
-## 本地开发
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-使用 Node.js 22（与 GitHub Pages 工作流一致）：
+## Setup
 
-```sh
-corepack enable
+Make sure to install dependencies:
+
+```bash
+# npm
+npm install
+
+# pnpm
+pnpm install
+
+# yarn
 yarn install
+
+# bun
+bun install
+```
+
+## Development Server
+
+Start the development server on `http://localhost:3000`:
+
+```bash
+# npm
+npm run dev
+
+# pnpm
+pnpm dev
+
+# yarn
 yarn dev
+
+# bun
+bun run dev
 ```
 
-打开 http://localhost:3000。首页显示最新文章，文章归档在 `/article`，关于页在 `/about`。
+## Production
 
-## 发布文章
+Build the application for production:
 
-在 `content/articles/` 下新增 Markdown 文件。文件名建议使用小写短横线，例如 `my-next-post.md`，对应地址是 `/article/my-next-post`。发布后不要随意改文件名，否则旧链接会失效。
+```bash
+# npm
+npm run build
 
-```markdown
----
-title: 下一篇文章
-description: 一句简短摘要
-date: '2026-12-17'
-category: 随笔
-tags:
-  - Nuxt
----
+# pnpm
+pnpm build
 
-正文从这里开始。
-```
-
-日期统一使用引号包住的 `YYYY-MM-DD`，以便按新旧排序。摘要、分类和标签可以省略。
-
-## 构建与部署
-
-```sh
+# yarn
 yarn build
-yarn preview
+
+# bun
+bun run build
 ```
 
-`main` 的推送会触发仓库现有的 GitHub Pages 工作流。该工作流使用 `npx nuxt build --preset github_pages` 构建静态站点。
+Locally preview production build:
 
-## 设计系统与项目技能
+```bash
+# npm
+npm run preview
 
-页面设计规范见 [Field Notes](design-system/ruaeva/MASTER.md)。本仓库在 `.agents/skills/ui-ux-pro-max/` 内固定了一份 [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 的项目级技能，不是网站依赖。工具的使用方法和上游版本记录见该目录。
+# pnpm
+pnpm preview
+
+# yarn
+yarn preview
+
+# bun
+bun run preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
