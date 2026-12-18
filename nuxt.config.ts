@@ -33,8 +33,6 @@ export default defineNuxtConfig({
         },
       ],
     },
-    /* 页面过度已由全局 middleware 接管 */
-    // layoutTransition: { name: "layout", mode: "out-in" },
     rootId: "__root",
     rootTag: "root",
     teleportTag: "teleport",
