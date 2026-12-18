@@ -26,11 +26,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
+          cache: yarn
       # Pick your own package manager and build script
-      - run: yarn install
-      # baseURL is set in nuxt.config.ts (app.baseURL) so it applies to the
-      # prerender handler and request paths consistently.
-      - run: npx nuxt build --preset github_pages
+      - run: yarn install --frozen-lockfile
+      # preset/baseURL are set in nuxt.config.ts so local builds and CI
+      # produce the same static output for GitHub Pages.
+      - run: yarn build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

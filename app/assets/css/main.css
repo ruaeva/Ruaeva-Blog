@@ -1,1 +1,10 @@
 @import "tailwindcss";
+@import "@fontsource-variable/chiron-goround-tc/wght.css";
+
+@theme {
+  --font-sans: "Chiron GoRound TC Variable", sans-serif;
+}
+
+body {
+  font-family: "Chiron GoRound TC Variable", sans-serif;
+}

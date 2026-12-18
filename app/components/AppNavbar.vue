@@ -13,7 +13,7 @@
         v-if="handelSubItems(item)"
         class="flex flex-row justify-center items-center gap-1 p-2 hover:bg-red-600 rounded-md transition-colors"
       >
-        <Icon :name="item.icon" :style="iconStyle.color" :size="iconStyle.size" />
+        <Icon :name="item.icon || 'mdi-menu'" :style="iconStyle.color" :size="iconStyle.size" />
         <span class="font-semibold">{{ item.title }}</span>
         <span class="text-xs">▼</span>
       </button>
@@ -24,7 +24,7 @@
         class="flex flex-row justify-center items-center gap-1 p-2 hover:bg-red-600 rounded-md transition-colors"
         :to="item.path || '/'"
       >
-        <Icon :name="item.icon" :style="iconStyle.color" :size="iconStyle.size" />
+        <Icon :name="item.icon || 'mdi-menu'" :style="iconStyle.color" :size="iconStyle.size" />
         <span class="font-semibold">{{ item.title }}</span>
       </NuxtLink>
 
