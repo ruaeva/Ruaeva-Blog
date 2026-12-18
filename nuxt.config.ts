@@ -33,8 +33,8 @@ export default defineNuxtConfig({
         },
       ],
     },
-    /* 页面过度已由全局 middleware 接管 */
-    // layoutTransition: { name: "layout", mode: "out-in" },
+    // Transition only the route content; the layout and navigation stay in place.
+    pageTransition: { name: "route-page", mode: "out-in" },
     rootId: "__root",
     rootTag: "root",
     teleportTag: "teleport",

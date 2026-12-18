@@ -8,3 +8,47 @@
 body {
   font-family: "Chiron GoRound TC Variable", sans-serif;
 }
+
+/* Route fade-through: a quick exit gives the next page room to settle. */
+.route-page-leave-active {
+  transition: opacity 90ms ease-in;
+}
+
+.route-page-enter-active {
+  transition:
+    opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+    translate 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.route-page-enter-from,
+.route-page-leave-to {
+  opacity: 0;
+}
+
+.route-page-enter-from {
+  translate: 0 8px;
+}
+
+/* Keep narrow screens still; use a shorter fade with no slide. */
+@media (max-width: 640px) {
+  .route-page-enter-active {
+    transition: opacity 150ms ease-out;
+  }
+
+  .route-page-enter-from {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-page-enter-active,
+  .route-page-leave-active {
+    transition: none;
+  }
+
+  .route-page-enter-from,
+  .route-page-leave-to {
+    opacity: 1;
+    translate: none;
+  }
+}
